@@ -1,4 +1,5 @@
 import axios from 'axios';
+import apiClient from '../config/apiClient';
 import  transformFlight  from '../utils/transformFlight';
 
 const LAMIN = 8.0;
@@ -24,7 +25,7 @@ const getAccessToken = async () => {
 
     console.log('🔑 Requesting new OpenSky Access Token...');
     try {
-        const response = await axios.post(
+        const response = await apiClient.post(
             'https://auth.opensky-network.org/auth/realms/opensky-network/protocol/openid-connect/token',
             new URLSearchParams({
                 grant_type: 'client_credentials',
@@ -57,7 +58,7 @@ export const fetchFlightsFromOpenSky = async () => {
     const url = `https://opensky-network.org/api/states/all?lamin=${LAMIN}&lamax=${LAMAX}&lomin=${LOMIN}&lomax=${LOMAX}`;
     
     try {
-        const response = await axios.get(url, { 
+        const response = await apiClient.get(url, { 
             timeout: 8000,
             headers: {
                 'Authorization': `Bearer ${token}`,
